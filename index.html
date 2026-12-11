@@ -31,6 +31,7 @@ h1,h2,h3,.logo{font-family:Rajdhani,Inter,sans-serif;margin:0;line-height:1.05;l
 .out{border:1px solid var(--ln);color:var(--tx)}
 .out:hover{border-color:var(--yel);color:var(--yel)}
 .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.nb{display:flex;align-items:center;gap:10px}
 .out.big{animation:none}
 .big{min-height:56px;padding:0 36px;font-size:18px;animation:pulso 2.8s ease-in-out infinite}
 @keyframes pulso{
@@ -83,6 +84,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 @media (max-width:520px){
 .logo{font-size:22px}
 .btn{padding:0 18px;font-size:15px}
+.nb .btn{min-height:44px;padding:0 14px}
 .big{width:100%}
 .hero{padding-bottom:56px}
 .stats div{font-size:36px}
@@ -98,7 +100,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 <div class="w">
 <div class="nav">
 <a class="logo" href="https://discord.com/oauth2/authorize?client_id=1570595795470647418&amp;scope=bot%20applications.commands&amp;permissions=1099780156566">Kraken <b>Guard</b></a>
+<div class="nb">
+<a class="btn out" href="https://kraken-guard.duckdns.org" target="_blank" rel="noopener">Panel web</a>
 <a class="btn red" href="https://discord.com/oauth2/authorize?client_id=1570595795470647418&amp;scope=bot%20applications.commands&amp;permissions=1099780156566" target="_blank" rel="noopener">Invitar</a>
+</div>
 </div>
 </div>
 <div class="ban"><img src="banner.webp" alt="KRAKEN GUARD: kraken rojo y negro con un escudo de Discord"><div class="fade"></div></div>
@@ -106,7 +111,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 <div class="hero">
 <div class="eb">Bot de seguridad para Discord</div>
 <h1>Tu servidor, <span>blindado.</span></h1>
-<p class="lead">KRAKEN GUARD frena raids, spam, estafas y ataques desde dentro, y verifica a tus miembros con captcha. Todo se configura desde Discord con un solo comando.</p>
+<p class="lead">KRAKEN GUARD frena raids, spam, estafas y ataques desde dentro, y verifica a tus miembros con captcha. Todo se configura desde Discord con un solo comando, o desde el panel web.</p>
 <div class="btns">
 <a class="btn red big" href="https://discord.com/oauth2/authorize?client_id=1570595795470647418&amp;scope=bot%20applications.commands&amp;permissions=1099780156566" target="_blank" rel="noopener">Invitar a KRAKEN GUARD</a>
 <a class="btn out big" href="https://discord.gg/vh36azpMt3" target="_blank" rel="noopener">Servidor de soporte</a>
@@ -129,7 +134,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><h3>Anti-spam</h3><p>Silencia a quien inunde el chat y borra sus mensajes. La sensibilidad la eliges tú.</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><h3>Anti-scam</h3><p>Reconoce dominios falsos de Discord, Steam y más, y frases típicas de estafa, incluso si vienen de una cuenta verificada hackeada.</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6"></path></svg><h3>Captcha</h3><p>Verificación con imagen y un botón. Tras varios fallos, bloquea el intento por unos minutos.</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"></path></svg><h3>Panel /config</h3><p>Botones y menús para ajustar protecciones, sensibilidad, canal de logs y roles, sin tocar código.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"></path></svg><h3>Panel /config</h3><p>Botones y menús para ajustar protecciones, sensibilidad, canal de logs y roles, sin tocar código. También puedes hacerlo desde el <a href="https://kraken-guard.duckdns.org" target="_blank" rel="noopener" style="color:var(--yel)">panel web</a> con tu cuenta de Discord.</p></div>
 </div>
 </div>
 </div>
@@ -195,7 +200,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 <div class="grid">
 <div class="card"><div class="n">01</div><h3>Invita a KRAKEN GUARD</h3><p>Elige tu servidor y acepta los permisos. Ya viene con todo lo necesario.</p></div>
 <div class="card"><div class="n">02</div><h3>Sube su rol</h3><p>En Ajustes del servidor, Roles, arrastra el rol del bot arriba de tus roles de moderación.</p></div>
-<div class="card"><div class="n">03</div><h3>Escribe /config</h3><p>Elige tu canal de logs y tus roles de verificación, y activa lo que necesites.</p></div>
+<div class="card"><div class="n">03</div><h3>Escribe /config</h3><p>Elige tu canal de logs y tus roles de verificación, y activa lo que necesites. O entra al <a href="https://kraken-guard.duckdns.org" target="_blank" rel="noopener" style="color:var(--yel)">panel web</a> y hazlo desde ahí.</p></div>
 </div>
 </div>
 </div>
@@ -207,7 +212,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 <a class="btn red big" href="https://discord.com/oauth2/authorize?client_id=1570595795470647418&amp;scope=bot%20applications.commands&amp;permissions=1099780156566" target="_blank" rel="noopener">Invitar a mi servidor</a>
 </div>
 </div>
-<div class="ft"><a href="privacidad.html" style="color:var(--yel)">Política de Privacidad</a> · <a href="terminos.html" style="color:var(--yel)">Términos de Uso</a> · <a href="https://discord.gg/vh36azpMt3" target="_blank" rel="noopener" style="color:var(--yel)">Soporte</a><br>KRAKEN GUARD · Un proyecto de SoyNadieMX</div>
+<div class="ft"><a href="privacidad.html" style="color:var(--yel)">Política de Privacidad</a> · <a href="terminos.html" style="color:var(--yel)">Términos de Uso</a> · <a href="https://kraken-guard.duckdns.org" target="_blank" rel="noopener" style="color:var(--yel)">Panel web</a> · <a href="https://discord.gg/vh36azpMt3" target="_blank" rel="noopener" style="color:var(--yel)">Soporte</a><br>KRAKEN GUARD · Un proyecto de SoyNadieMX</div>
 </div>
 </body>
 </html>
