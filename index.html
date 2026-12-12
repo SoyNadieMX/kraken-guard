@@ -76,6 +76,18 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 .cta h2::after{margin-left:auto;margin-right:auto}
 .cta .sub{margin:18px auto 34px}
 .ft{padding:28px 24px;color:var(--mu);font-size:14px;text-align:center;border-top:1px solid var(--ln)}
+.shot{border:1px solid var(--red);border-radius:14px;overflow:hidden;line-height:0;box-shadow:0 0 60px rgba(225,29,46,.2);margin-bottom:24px;background:#000}
+.shot img{width:100%;height:auto;display:block}
+.faq{max-width:860px}
+.faq details{background:var(--pn);border:1px solid var(--ln);border-radius:12px;margin:0 0 12px;transition:border-color .2s}
+.faq details[open]{border-color:var(--red)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--yel);font-size:26px;line-height:1;font-weight:500;flex:none}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--mu);font-size:16px}
+.faq details a{color:var(--yel)}
 @media (max-width:820px){
 .split{grid-template-columns:1fr;gap:32px}
 .sec{padding:60px 0}
@@ -195,6 +207,21 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 
 <div class="sec">
 <div class="w">
+<h2>Panel web</h2>
+<p class="sub">Configura tu servidor desde el navegador, con tu cuenta de Discord. Lo que cambies allí llega al bot en segundos, igual que con /config.</p>
+<div class="shot"><img src="panel.webp" alt="Panel web de KRAKEN GUARD: resumen con protecciones activas, sensibilidad, canal de logs y respaldo, y los interruptores de cada protección" width="1400" height="257" loading="lazy"></div>
+<div class="grid">
+<div class="card"><h3>Protecciones</h3><p>Enciende o apaga cada una y ajusta la sensibilidad con valores recomendados.</p></div>
+<div class="card"><h3>Canales y roles</h3><p>Elige el canal de logs y tus roles de verificación desde listas, sin copiar IDs.</p></div>
+<div class="card"><h3>Advertencias</h3><p>Mira quién tiene warns y quítalos con un clic. Cada acción se avisa en tus logs.</p></div>
+<div class="card"><h3>Historial</h3><p>Consulta quién cambió qué y cuándo, con el valor de antes y el de después.</p></div>
+</div>
+<div class="btns" style="margin-top:34px"><a class="btn out" href="https://kraken-guard.duckdns.org" target="_blank" rel="noopener">Abrir el panel web</a></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="w">
 <h2>Empieza en 3 pasos</h2>
 <p class="sub">Menos de cinco minutos.</p>
 <div class="grid">
@@ -202,6 +229,22 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--yel);backgrou
 <div class="card"><div class="n">02</div><h3>Sube su rol</h3><p>En Ajustes del servidor, Roles, arrastra el rol del bot arriba de tus roles de moderación.</p></div>
 <div class="card"><div class="n">03</div><h3>Escribe /config</h3><p>Elige tu canal de logs y tus roles de verificación, y activa lo que necesites. O entra al <a href="https://kraken-guard.duckdns.org" target="_blank" rel="noopener" style="color:var(--yel)">panel web</a> y hazlo desde ahí.</p></div>
 </div>
+</div>
+</div>
+
+<div class="sec">
+<div class="w faq">
+<h2>Preguntas frecuentes</h2>
+<p class="sub">Lo que más preguntan los administradores antes de invitar al bot.</p>
+<details><summary>¿Qué permisos necesita y por qué?</summary><p>Necesita permisos amplios: gestionar roles y canales, expulsar, banear, moderar miembros y ver el registro de auditoría. Los usa para actuar cuando algo se sale de control, por ejemplo quitar permisos peligrosos durante un ataque o silenciar a quien hace spam. Cada protección se puede apagar o ajustar.</p></details>
+<details><summary>¿Por qué tengo que subir el rol del bot?</summary><p>Discord solo deja que un bot gestione roles que estén por debajo del suyo. Si su rol queda debajo de tus roles de moderación, no podrá actuar contra ellos. Súbelo en Ajustes del servidor, Roles.</p></details>
+<details><summary>¿Se configura con /config o con el panel web?</summary><p>Con los dos. Usan la misma configuración, así que lo que cambies en uno aparece en el otro en segundos. El anti-nuke, los respaldos y la lista de confianza solo los puede cambiar el dueño del servidor.</p></details>
+<details><summary>¿Quién puede entrar al panel web?</summary><p>Entras con tu cuenta de Discord y solo ves los servidores donde eres dueño, administrador o tienes «Gestionar servidor», y donde está KRAKEN GUARD. No pide tu correo y la sesión dura 6 horas.</p></details>
+<details><summary>¿Qué pasa si el bot sanciona a alguien por error?</summary><p>Ningún sistema de detección es perfecto. Puedes ajustar o apagar cada protección, revertir la sanción desde Discord y quitar advertencias con /warn_quitar o desde el panel web. Tu canal de logs guarda lo ocurrido.</p></details>
+<details><summary>¿Puedo evitar que el anti-nuke vigile a otro de mis bots?</summary><p>Sí. El dueño del servidor puede agregar usuarios y bots de confianza, hasta 25, y el anti-nuke los ignora. Es útil, por ejemplo, para un bot de tickets que crea y borra canales.</p></details>
+<details><summary>¿Lee mis mensajes privados? ¿Qué datos guarda?</summary><p>No lee mensajes privados entre usuarios. Guarda de forma permanente las advertencias y la configuración de cada servidor. El texto de los mensajes recientes solo se usa unos minutos en memoria para detectar spam y estafas. Todo está explicado en la <a href="privacidad.html">Política de Privacidad</a>.</p></details>
+<details><summary>¿Qué pasa con los datos si saco al bot?</summary><p>Cuando el bot sale de tu servidor, borra sus advertencias y su configuración, y el historial del panel de ese servidor se borra en pocas horas. También puedes pedir el borrado escribiendo a supportkrakenguard@gmail.com.</p></details>
+<details><summary>¿Dónde pido ayuda?</summary><p>En el <a href="https://discord.gg/vh36azpMt3" target="_blank" rel="noopener">servidor de soporte</a> o por correo a supportkrakenguard@gmail.com.</p></details>
 </div>
 </div>
 
